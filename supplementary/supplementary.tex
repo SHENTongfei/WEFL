@@ -1,0 +1,1139 @@
+\documentclass[utf8]{FrontiersinHarvard}
+\usepackage{url,hyperref,lineno,microtype}
+\usepackage[onehalfspacing]{setspace}
+\setlength{\parskip}{2pt plus 0pt minus 0pt}
+\usepackage{graphicx,booktabs,multirow,array,amsmath,amssymb}
+\usepackage{needspace}
+\usepackage[table]{xcolor}
+\usepackage{float,placeins}
+\linenumbers
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfborder={0 0 0}}
+
+\def\firstAuthorLast{Yu {et~al.}}
+\def\Authors{Jinxiu Yu, Pan Ziao, Tongfei Shen}
+\def\Address{\ }
+\def\corrAuthor{Tongfei Shen}
+\def\corrEmail{timshen2-c@my.cityu.edu.hk}
+\extraAuth{}
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+\title[WEFL Supplementary]{Supplementary Material: Methods, calculations, and extended results}
+\author[\firstAuthorLast]{\Authors}
+\address{}
+\correspondance{}
+\maketitle
+
+\section*{Supplementary Material}
+
+This supplementary document gives the method details, formula derivations, step-by-step
+worked examples and extended result tables behind the Qingdao WEFL coupling coordination
+and obstacle analysis. Section references in the main text use ``see Supplementary Note
+Sx''. The values below are computed from the 2013--2024 indicator series reported in
+Tables~\ref{tab:S1b}--\ref{tab:S1d}; numbers are reported to four decimal places, with
+intermediate quantities retained at full precision.
+
+
+\section{S1 Data sources, indicator definitions and raw series}
+
+\subsection{S1.1 Indicator sources and definitions}
+Indicator data for 2013--2024 were collected from two official sources. Total water
+resources, total water use and the shares of domestic, industrial and agricultural water
+use were obtained from the Qingdao Water Resources Bulletin; all remaining indicators
+were obtained from the Qingdao Statistical Yearbook. The 17 indicators are listed in
+Table~\ref{tab:S1a}. Directions: ``$+$'' means harmony increases with the indicator
+value, ``$-$'' means the reverse.
+
+\begin{table}[htbp]\centering\small\caption{Indicator system: code, subsystem, definition, unit, direction and source.}\label{tab:S1a}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.6cm}l>{\raggedright\arraybackslash}c>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+Code & Subsystem & Indicator & Unit & Dir. & Source \\
+\midrule
+$W1$ & Water & Per capita water resources & m$^3$ per capita & + & Qingdao Water Resources Bulletin \\
+$W2$ & Water & Per capita water use & m$^3$ per capita & - & Qingdao Water Resources Bulletin \\
+$W3$ & Water & Share of domestic water use & \% & - & Qingdao Water Resources Bulletin \\
+$W4$ & Water & Share of industrial water use & \% & - & Qingdao Water Resources Bulletin \\
+$W5$ & Water & Share of agricultural water use & \% & - & Qingdao Water Resources Bulletin \\
+$E1$ & Energy & Energy production & 10$^4$ tce & + & Qingdao Statistical Yearbook \\
+$E2$ & Energy & Comprehensive energy consumption of above-designated-size industrial enterprises & 10$^4$ tce & - & Qingdao Statistical Yearbook \\
+$E3$ & Energy & Total power of agricultural machinery & 10$^4$ kW & - & Qingdao Statistical Yearbook \\
+$E4$ & Energy & Share of new energy generation & \% & + & Qingdao Statistical Yearbook \\
+$F1$ & Food & Sown area of grain crops & 10$^4$ hm$^2$ & + & Qingdao Statistical Yearbook \\
+$F2$ & Food & Grain yield per unit area & kg & + & Qingdao Statistical Yearbook \\
+$F3$ & Food & Application of chemical fertilizers and pesticides & 10$^4$ t & - & Qingdao Statistical Yearbook \\
+$F4$ & Food & Effective irrigated area of farmland & 10$^4$ hm$^2$ & + & Qingdao Statistical Yearbook \\
+$L1$ & Land & Population density & persons per km$^2$ & - & Qingdao Statistical Yearbook \\
+$L2$ & Land & Per capita cultivated land & m$^2$ per capita & + & Qingdao Statistical Yearbook \\
+$L3$ & Land & Green coverage rate of built-up areas & \% & + & Qingdao Statistical Yearbook \\
+$L4$ & Land & Per capita green space & m$^2$ per capita & + & Qingdao Statistical Yearbook \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S1.2 Raw 2013--2024 series}
+The published raw series are reported in Tables~\ref{tab:S1b}--\ref{tab:S1d}. Two
+imputation rules were applied before standardisation. (i) The share of new energy
+generation ($E_4$) is missing for 2016; it lies inside the study period, so linear
+interpolation between the 2015 observation (6.9\%) and the 2017 observation (7.5\%)
+gives the 2016 value 7.2\%. (ii) The $E_4$ value for the terminal year 2024 is missing
+and no later observation exists; because this policy-driven indicator is strongly
+persistent, the 2023 value (20.2\%) was carried forward to 2024. (iii) The fertilizer and
+pesticide application indicator $F_3$ enters the main chain rounded to integer $10^4$ t;
+the SMI-P values in Table~\ref{tab:S3c} use that rounded series, while the raw figures in
+Table~\ref{tab:S1d} retain the published decimal
+values. (iv) The effective irrigated area basis changed from farmland irrigated area to
+farmland electromechanically irrigated area after 2020; this basis change is retained in
+the published series and noted in the main text.
+
+All calculations in Sections S2--S9 use the raw four-decimal series reported in
+Tables~\ref{tab:S1b}--\ref{tab:S1d}; in the main chain the fertilizer indicator $F_3$ is
+rounded to integer $10^4$ t before threshold calibration (Section S1.3). Intermediate
+quantities are retained at full precision and rounded only when printed.
+
+\begin{table}[htbp]\centering\small\caption{Raw water-subsystem series, 2013--2024.}\label{tab:S1b}
+\begin{tabular}{lrrrrr}
+\toprule
+Year & W1 & W2 & W3 & W4 & W5 \\
+\midrule
+2013 & 157.6288 & 118.1379 & 28.0100 & 18.6100 & 37.6100 \\
+2014 & 138.9534 & 118.1712 & 26.1600 & 19.0200 & 38.9000 \\
+2015 & 146.2020 & 96.1856 & 31.1600 & 22.5600 & 22.7000 \\
+2016 & 86.2560 & 101.2603 & 33.3800 & 21.5800 & 26.2000 \\
+2017 & 137.4046 & 101.4945 & 33.4700 & 22.6700 & 23.7000 \\
+2018 & 170.5199 & 99.3103 & 34.5100 & 22.8300 & 21.2000 \\
+2019 & 157.2105 & 92.5527 & 36.1200 & 20.7700 & 23.5000 \\
+2020 & 225.6356 & 98.7647 & 34.3700 & 20.4400 & 24.3000 \\
+2021 & 203.9642 & 103.4446 & 34.7500 & 20.4700 & 23.9000 \\
+2022 & 378.7432 & 115.8372 & 45.0600 & 17.8800 & 22.7800 \\
+2023 & 135.6602 & 119.6548 & 46.1200 & 17.5400 & 21.9500 \\
+2024 & 320.5171 & 127.5844 & 45.2200 & 16.2800 & 22.6800 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Raw energy-subsystem series, 2013--2024.}\label{tab:S1c}
+\begin{tabular}{lrrrr}
+\toprule
+Year & E1 & E2 & E3 & E4 \\
+\midrule
+2013 & 2783.0000 & 1635.0000 & 809.0000 & 4.6000 \\
+2014 & 2701.4000 & 1489.0000 & 827.0000 & 5.3000 \\
+2015 & 2308.0000 & 1484.0000 & 854.0000 & 6.9000 \\
+2016 & 2802.0000 & 1486.0000 & 698.0000 & 7.2000 \\
+2017 & 2775.0000 & 1493.0000 & 728.0000 & 7.5000 \\
+2018 & 2834.0000 & 1489.0000 & 738.0000 & 9.1000 \\
+2019 & 2422.0000 & 1412.0000 & 752.0000 & 9.3000 \\
+2020 & 2589.1000 & 1366.9000 & 755.0000 & 11.8000 \\
+2021 & 2885.7000 & 1451.1000 & 757.0000 & 17.7000 \\
+2022 & 2836.4000 & 1754.6000 & 760.0000 & 18.7000 \\
+2023 & 2714.5000 & 1948.9000 & 763.0000 & 20.2000 \\
+2024 & 3080.8000 & 2102.3000 & 766.0000 & 20.2000 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Raw food- and land-subsystem series, 2013--2024.}\label{tab:S1d}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Year & F1 & F2 & F3 & F4 & L1 & L2 & L3 & L4 \\
+\midrule
+2013 & 50.0000 & 372.2400 & 29.6307 & 30.3000 & 794.5488 & 591.0000 & 44.7000 & 31.2435 \\
+2014 & 49.5500 & 374.0330 & 29.4379 & 32.1700 & 801.8259 & 575.0000 & 44.7000 & 30.9578 \\
+2015 & 49.3000 & 389.1819 & 29.1252 & 31.9000 & 806.3287 & 572.0000 & 44.7000 & 32.0073 \\
+2016 & 48.0000 & 408.4167 & 29.3445 & 32.8000 & 815.8128 & 565.0000 & 38.6000 & 37.8651 \\
+2017 & 47.8000 & 414.0586 & 28.4262 & 33.0000 & 823.5813 & 559.0000 & 39.1000 & 38.9302 \\
+2018 & 48.1000 & 429.6604 & 27.6127 & 33.1000 & 831.8871 & 553.0000 & 39.2000 & 41.7465 \\
+2019 & 47.5000 & 424.7018 & 27.2506 & 33.1000 & 878.6579 & 524.0000 & 40.2000 & 41.1609 \\
+2020 & 47.0000 & 432.0142 & 26.8029 & 35.5000 & 901.0339 & 511.0000 & 41.0000 & 41.1068 \\
+2021 & 48.0000 & 434.4028 & 25.4076 & 33.2000 & 908.2062 & 419.0000 & 43.1000 & 41.5933 \\
+2022 & 48.2000 & 430.5533 & 25.1092 & 32.8700 & 915.6425 & 416.0000 & 45.2000 & 51.2430 \\
+2023 & 48.2000 & 440.7192 & 24.7085 & 32.8000 & 918.2365 & 415.0000 & 44.1000 & 51.5557 \\
+2024 & 48.3300 & 443.3409 & 24.4435 & 33.0000 & 924.5225 & 417.0000 & 44.3000 & 51.6466 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S1.3 F3 rounding sensitivity}
+The main chain rounds $F_3$ to integer $10^4$ t. The chain was also evaluated with the
+unrounded decimal food series, recalibrating the food-block thresholds
+on that series; the resulting food weights are in Table~\ref{tab:S1e}. The
+maximum food-index difference is 0.029 and the maximum composite-index difference is
+0.007. The gap reflects the $F_3$ series used.
+
+\begin{table}[htbp]\centering\small\caption{Food-subsystem weights: integer-rounded $F_3$ workflow versus unrounded decimal series.}\label{tab:S1e}
+\begin{tabular}{lrr}
+\toprule
+Indicator & Rounded $F_3$ weight & Unrounded weight \\
+\midrule
+$F_1$ & 0.0593 & 0.0554 \\
+$F_2$ & 0.4080 & 0.3809 \\
+$F_3$ & 0.3852 & 0.4261 \\
+$F_4$ & 0.1475 & 0.1377 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S1.4 Precision, rounding and notation conventions}
+All chains were evaluated in double precision on the series of
+Section S1.2 and were rounded only when printed, to four decimal places. No
+intermediate quantity was rounded before being passed to the next step.
+Table~\ref{tab:S1f} lists the precision at which each
+stage is printed and the subsection in which it is computed.
+
+\begin{table}[htbp]\centering\small\caption{Precision and location of each computational stage.}\label{tab:S1f}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Stage & Symbol & Printed precision & Computed in \\
+\midrule
+Raw indicator series & $x_{ij}$ & 4 dp (2 dp source) & Section S1.2, Tables~\ref{tab:S1b}--\ref{tab:S1d} \\
+SMI-P thresholds & $a$--$e$ & 4 dp & Section S2, Table~\ref{tab:S2a} \\
+Quantified values & $H_{ij}$ & 4 dp & Section S3, Tables~\ref{tab:S3a}--\ref{tab:S3c} \\
+Entropy, deviation, weight & $e_j,d_j,\omega_j$ & 4 dp & Section S4, Table~\ref{tab:S4a} \\
+Subsystem and composite index & $I_w,I_e,I_f,I_l,T$ & 4 dp & Section S5, Table~\ref{tab:S5a} \\
+Coupling and coordination & $C,D$ & 4 dp & Section S6, Table~\ref{tab:S6a} \\
+Obstacle degree & $M_{ij}$ & 4 dp & Section S7, Tables~\ref{tab:S7a}--\ref{tab:S7c} \\
+Decomposition and growth & $\Delta T_s$, shares, rates & 4 dp & Section S8, Tables~\ref{tab:S8a}--\ref{tab:S8d} \\
+Dispersion and sensitivity & CV, $R^2$, $V_k$ & 4 dp & Section S9, Tables~\ref{tab:S9a}--\ref{tab:S9d} \\
+\bottomrule
+\end{tabular}\end{table}
+
+\section{S2 Threshold calibration}
+
+\subsection{S2.1 Calibration rules}
+For each indicator the five SMI-P thresholds $a$ (worst), $b$ (poor), $c$ (qualified),
+$d$ (good) and $e$ (best) were calibrated from that indicator's own 2013--2024 series.
+The qualified value $c$ is the multi-year mean. For a positive indicator,
+$a=0.92\,\min x$, $e=1.08\,\max x$; for a negative indicator, $a=1.08\,\max x$,
+$e=0.92\,\min x$. The poor and good values are linear midpoints:
+\begin{equation}
+b=\frac{a+c}{2},\qquad d=\frac{c+e}{2}.
+\end{equation}
+The calibrated thresholds are listed in Table~\ref{tab:S2a}. They are calibrated on the
+raw 2013--2024 series of Tables~\ref{tab:S1b}--\ref{tab:S1d}; in the main chain $F_3$ is
+rounded to integer $10^4$ t before calibration (Section S1.3).
+
+\begin{table}[htbp]\centering\small\caption{Calibrated SMI-P thresholds $a$--$e$ for the 17 indicators.}\label{tab:S2a}
+\begin{tabular}{lrrrrr}
+\toprule
+Code & $a$ worst & $b$ poor & $c$ qualified & $d$ good & $e$ best \\
+\midrule
+$W1$ & 79.3555& 133.7901& 188.2246& 298.6336& 409.0427 \\
+$W2$ & 137.7911& 122.7455& 107.6998& 96.4241& 85.1484 \\
+$W3$ & 49.8096& 42.7519& 35.6942& 29.8807& 24.0672 \\
+$W4$ & 24.6564& 22.3553& 20.0542& 17.5159& 14.9776 \\
+$W5$ & 42.0120& 33.8985& 25.7850& 22.6445& 19.5040 \\
+$E1$ & 2123.3600& 2425.5092& 2727.6583& 3027.4612& 3327.2640 \\
+$E2$ & 2270.4840& 1931.5670& 1592.6500& 1425.0990& 1257.5480 \\
+$E3$ & 922.3200& 844.7850& 767.2500& 704.7050& 642.1600 \\
+$E4$ & 4.2320& 7.8868& 11.5417& 16.6788& 21.8160 \\
+$F1$ & 43.2400& 45.7858& 48.3317& 51.1658& 54.0000 \\
+$F2$ & 342.4608& 379.2855& 416.1102& 447.4592& 478.8082 \\
+$F3$ & 32.4000& 29.7833& 27.1667& 24.6233& 22.0800 \\
+$F4$ & 27.8760& 30.3438& 32.8117& 35.5758& 38.3400 \\
+$L1$ & 998.4843& 929.2540& 860.0237& 795.5043& 730.9849 \\
+$L2$ & 381.8000& 445.7750& 509.7500& 574.0150& 638.2800 \\
+$L3$ & 35.5120& 38.9602& 42.4083& 45.6122& 48.8160 \\
+$L4$ & 28.4811& 34.7013& 40.9214& 48.3499& 55.7784 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S2.2 Worked threshold examples}
+\emph{Example 1: $W_1$ (positive).} Raw $W_1$ values range from 86.2560 to
+378.7432 m$^3$ per capita; the 12-year mean is 188.2246.
+Thus $a=0.92\times\min=79.3555$, $e=1.08\times\max=409.0427$,
+$b=(a+c)/2=133.7901$, $d=(c+e)/2=298.6336$.
+
+\emph{Example 2: $E_4$ (positive).} Mean 11.5417\%, minimum 4.2320
+after the 0.92 factor, maximum 21.8160 after the 1.08 factor; the poor and good
+midpoints are 7.8868 and 16.6788.
+
+
+\subsection{S2.3 Calibration inputs and one-line verification}
+Table~\ref{tab:S2b} reports the three sample statistics from which the five thresholds of
+each indicator are computed: the minimum, maximum and 12-year mean of the raw
+2013--2024 series. With $c=\bar x$, a positive indicator has $a=0.92\min x$ and $e=1.08\max x$; a
+negative indicator reverses the factors, $e=0.92\min x$ and $a=1.08\max x$; in both cases
+$b=(a+c)/2$ and $d=(c+e)/2$ (Section S2.1). Any threshold in Table~\ref{tab:S2a} can
+therefore be verified in one line from Table~\ref{tab:S2b}, for example
+$W_1$: $c=188.2246$, $a=0.92\times86.2560=79.3555$, $e=1.08\times378.7432=409.0427$,
+$b=(79.3555+188.2246)/2=133.7901$, $d=(188.2246+409.0427)/2=298.6336$.
+
+\begin{table}[htbp]\centering\small\caption{Calibration inputs for the SMI-P thresholds: minimum, maximum and mean of the raw 2013--2024 series.}\label{tab:S2b}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Code & Direction & Minimum & Maximum & Mean ($=c$) \\
+\midrule
+W1 & + & 86.2560& 378.7432& 188.2246 \\
+W2 & - & 92.5527& 127.5844& 107.6998 \\
+W3 & - & 26.1600& 46.1200& 35.6942 \\
+W4 & - & 16.2800& 22.8300& 20.0542 \\
+W5 & - & 21.2000& 38.9000& 25.7850 \\
+E1 & + & 2308.0000& 3080.8000& 2727.6583 \\
+E2 & - & 1366.9000& 2102.3000& 1592.6500 \\
+E3 & - & 698.0000& 854.0000& 767.2500 \\
+E4 & + & 4.6000& 20.2000& 11.5417 \\
+F1 & + & 47.0000& 50.0000& 48.3317 \\
+F2 & + & 372.2400& 443.3409& 416.1102 \\
+F3 & - & 24.0000& 30.0000& 27.1667 \\
+F4 & + & 30.3000& 35.5000& 32.8117 \\
+L1 & - & 794.5488& 924.5225& 860.0237 \\
+L2 & + & 415.0000& 591.0000& 509.7500 \\
+L3 & + & 38.6000& 45.2000& 42.4083 \\
+L4 & + & 30.9578& 51.6466& 40.9214 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\Needspace{16\baselineskip}
+\section{S3 SMI-P single-indicator quantification}
+
+\subsection{S3.1 Membership functions}
+For a positive indicator the quantified value $H_j$ is the piecewise linear membership
+function
+\begin{equation}
+H_j=\begin{cases}
+0, & x_j\le a_j\\
+0.3\frac{x_j-a_j}{b_j-a_j}, & a_j<x_j\le b_j\\
+0.3+0.3\frac{x_j-b_j}{c_j-b_j}, & b_j<x_j\le c_j\\
+0.6+0.2\frac{x_j-c_j}{d_j-c_j}, & c_j<x_j\le d_j\\
+0.8+0.2\frac{x_j-d_j}{e_j-d_j}, & d_j<x_j\le e_j\\
+1, & x_j>e_j
+\end{cases}
+\end{equation}
+and for a negative indicator,
+\begin{equation}
+H_j=\begin{cases}
+1, & x_j\le e_j\\
+0.8+0.2\frac{d_j-x_j}{d_j-e_j}, & e_j<x_j\le d_j\\
+0.6+0.2\frac{c_j-x_j}{c_j-d_j}, & d_j<x_j\le c_j\\
+0.3+0.3\frac{b_j-x_j}{b_j-c_j}, & c_j<x_j\le b_j\\
+0.3\frac{a_j-x_j}{a_j-b_j}, & b_j<x_j\le a_j\\
+0, & x_j>a_j
+\end{cases}
+\end{equation}
+where $x_j$ is the observed value and $a_j,\ldots,e_j$ are the five thresholds above.
+
+
+\subsection{S3.2 Worked membership examples}
+\emph{Example 1: $W_1$, 2013 (positive, $b$--$c$ segment).} $x=157.6288$,
+$b=133.7901$, $c=188.2246$:
+$H=0.3+0.3(x-b)/(c-b)=0.4314$.
+
+\emph{Example 2: $E_4$, 2013 (positive, $a$--$b$ segment).} $x=4.6000$,
+$a=4.2320$, $b=7.8868$:
+$H=0.3(x-a)/(b-a)=0.0302$.
+
+\emph{Example 3: $E_4$, 2024 (positive, $d$--$e$ segment).} $x=20.2000$,
+$d=16.6788$, $e=21.8160$:
+$H=0.8+0.2(x-d)/(e-d)=0.9371$.
+
+\emph{Example 4: $W_5$, 2013 (negative, $a$--$b$ segment).} $x=37.6100$,
+$a=42.0120$, $b=33.8985$:
+$H=0.3(a-x)/(a-b)=0.1628$.
+
+\subsection{S3.3 Complete quantified matrix}
+\begin{table}[htbp]\centering\small\caption{Quantified values $H$: water subsystem, 2013--2024.}\label{tab:S3a}
+\begin{tabular}{lrrrrr}
+\toprule
+Year & W1 & W2 & W3 & W4 & W5 \\
+\midrule
+ 2013& 0.4314& 0.3919& 0.8644& 0.7138& 0.1628 \\
+ 2014& 0.3285& 0.3912& 0.9280& 0.6815& 0.1151 \\
+ 2015& 0.3684& 0.8042& 0.7560& 0.2733& 0.7965 \\
+ 2016& 0.0380& 0.7142& 0.6796& 0.4011& 0.5847 \\
+ 2017& 0.3199& 0.7101& 0.6765& 0.2590& 0.7328 \\
+ 2018& 0.5024& 0.7488& 0.6407& 0.2381& 0.8920 \\
+ 2019& 0.4291& 0.8687& 0.5819& 0.5067& 0.7455 \\
+ 2020& 0.6678& 0.7585& 0.6456& 0.5497& 0.6946 \\
+ 2021& 0.6285& 0.6755& 0.6325& 0.5458& 0.7200 \\
+ 2022& 0.9451& 0.4377& 0.2019& 0.7713& 0.7914 \\
+ 2023& 0.3103& 0.3616& 0.1568& 0.7981& 0.8442 \\
+ 2024& 0.8396& 0.2035& 0.1951& 0.8974& 0.7977 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Quantified values $H$: energy subsystem, 2013--2024.}\label{tab:S3b}
+\begin{tabular}{lrrrr}
+\toprule
+Year & E1 & E2 & E3 & E4 \\
+\midrule
+ 2013& 0.6369& 0.5625& 0.4385& 0.0302 \\
+ 2014& 0.5739& 0.7237& 0.3688& 0.0877 \\
+ 2015& 0.1833& 0.7297& 0.2643& 0.2190 \\
+ 2016& 0.6496& 0.7273& 0.8214& 0.2436 \\
+ 2017& 0.6316& 0.7189& 0.7255& 0.2682 \\
+ 2018& 0.6709& 0.7237& 0.6935& 0.3996 \\
+ 2019& 0.2965& 0.8156& 0.6488& 0.4160 \\
+ 2020& 0.4624& 0.8695& 0.6392& 0.6101 \\
+ 2021& 0.7054& 0.7690& 0.6328& 0.8398 \\
+ 2022& 0.6725& 0.4566& 0.6232& 0.8787 \\
+ 2023& 0.5869& 0.2847& 0.6136& 0.9371 \\
+ 2024& 0.8356& 0.1489& 0.6040& 0.9371 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Quantified values $H$: food and land subsystems, 2013--2024.}\label{tab:S3c}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Year & F1 & F2 & F3 & F4 & L1 & L2 & L3 & L4 \\
+\midrule
+ 2013& 0.7177& 0.2426& 0.2752& 0.2947& 0.8030& 0.8529& 0.7431& 0.1332 \\
+ 2014& 0.6860& 0.2572& 0.3898& 0.5220& 0.7804& 0.8031& 0.7431& 0.1194 \\
+ 2015& 0.6683& 0.3806& 0.3898& 0.4892& 0.7664& 0.7937& 0.7431& 0.1701 \\
+ 2016& 0.5609& 0.5373& 0.3898& 0.5986& 0.7370& 0.7719& 0.2687& 0.4526 \\
+ 2017& 0.5373& 0.5833& 0.5045& 0.6136& 0.7130& 0.7533& 0.3122& 0.5040 \\
+ 2018& 0.5727& 0.6864& 0.5045& 0.6209& 0.6872& 0.7346& 0.3209& 0.6222 \\
+ 2019& 0.5020& 0.6548& 0.6131& 0.6209& 0.5193& 0.6443& 0.4079& 0.6064 \\
+ 2020& 0.4431& 0.7015& 0.6131& 0.7945& 0.4223& 0.6039& 0.4775& 0.6050 \\
+ 2021& 0.5609& 0.7167& 0.7704& 0.6281& 0.3912& 0.1744& 0.6432& 0.6181 \\
+ 2022& 0.5845& 0.6921& 0.7704& 0.6042& 0.3590& 0.1604& 0.7743& 0.8779 \\
+ 2023& 0.5845& 0.7570& 0.7704& 0.5986& 0.3477& 0.1557& 0.7056& 0.8863 \\
+ 2024& 0.5998& 0.7737& 0.8490& 0.6136& 0.3205& 0.1651& 0.7181& 0.8888 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S3.4 Summary of the quantified values}
+Table~\ref{tab:S3d} summarises the 12-year series of each quantified indicator. Across
+the whole matrix $H$ ranges from 0.0302 ($E_4$, 2013) to 0.9451 ($W_1$, 2022), so water
+and energy together span 0.03--0.95, whereas food stays inside 0.243--0.849. The last
+column is the coefficient of variation of the $H$ series (population SD divided by the
+mean), the horizontal coordinate of the weight-versus-variability panel (Fig.~4D): it
+shows that indicators whose quantified values vary more across years receive larger
+entropy weights in Section S4.
+
+\begin{table}[htbp]\centering\small\caption{Summary of the quantified values $H$ by indicator, 2013--2024.}\label{tab:S3d}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Code & Minimum & Maximum & Mean & SD & CV \\
+\midrule
+W1 & 0.0380& 0.9451& 0.4841& 0.2404& 0.4966 \\
+W2 & 0.2035& 0.8687& 0.5888& 0.2077& 0.3528 \\
+W3 & 0.1568& 0.9280& 0.5799& 0.2472& 0.4262 \\
+W4 & 0.2381& 0.8974& 0.5530& 0.2156& 0.3899 \\
+W5 & 0.1151& 0.8920& 0.6564& 0.2432& 0.3705 \\
+E1 & 0.1833& 0.8356& 0.5755& 0.1732& 0.3010 \\
+E2 & 0.1489& 0.8695& 0.6275& 0.2124& 0.3385 \\
+E3 & 0.2643& 0.8214& 0.5895& 0.1500& 0.2545 \\
+E4 & 0.0302& 0.9371& 0.4889& 0.3238& 0.6622 \\
+F1 & 0.4431& 0.7177& 0.5848& 0.0739& 0.1264 \\
+F2 & 0.2426& 0.7737& 0.5819& 0.1806& 0.3103 \\
+F3 & 0.2752& 0.8490& 0.5700& 0.1814& 0.3183 \\
+F4 & 0.2947& 0.7945& 0.5832& 0.1111& 0.1905 \\
+L1 & 0.3205& 0.8030& 0.5706& 0.1852& 0.3246 \\
+L2 & 0.1557& 0.8529& 0.5511& 0.2811& 0.5100 \\
+L3 & 0.2687& 0.7743& 0.5714& 0.1896& 0.3318 \\
+L4 & 0.1194& 0.8888& 0.5403& 0.2685& 0.4970 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\section{S4 Entropy weighting}
+
+\subsection{S4.1 Entropy method}
+Within each subsystem the indicator weights are obtained by the entropy method. For
+indicator $j$ across the $n=12$ years, the normalised proportion is
+\begin{equation}
+p_{ij}=\frac{H_{ij}}{\sum_{i=1}^{n}H_{ij}},
+\end{equation}
+the entropy value is
+\begin{equation}
+e_j=-\frac{1}{\ln n}\sum_{i=1}^{n}p_{ij}\ln p_{ij},
+\end{equation}
+the deviation degree $d_j=1-e_j$, and the indicator weight (normalised inside the
+subsystem) is
+\begin{equation}
+\omega_j=\frac{d_j}{\sum_{k\in\text{subsystem}}d_k}.
+\end{equation}
+The denominator is summed over the indicators of the same subsystem only (five for
+water, four for each of energy, food and land), so weights sum to one inside each
+subsystem and to four over the 17 indicators. Over 2013--2024 the block sums are
+$\sum_{k\in W}d_k=0.195881$, $\sum_{k\in E}d_k=0.162580$,
+$\sum_{k\in F}d_k=0.054382$ and $\sum_{k\in L}d_k=0.166974$. Indicators whose
+quantified values vary little across years receive a low weight; variable
+indicators receive a high weight.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Entropy computation ledger: sum of the quantified series, log-weighted proportion sum, entropy value $e_j$, deviation degree $d_j$ and weight $\omega_j$.}\label{tab:S4a}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Code & Subsystem & $\sum_i H_{ij}$ & $\sum_i p_{ij}\ln p_{ij}$ & $e_j$ & $d_j$ & $\omega_j$ \\
+\midrule
+W1 & Water & 5.809033& -2.347951& 0.9449& 0.0551& 0.2814 \\
+W2 & Water & 7.065925& -2.416659& 0.9725& 0.0275& 0.1402 \\
+W3 & Water & 6.958963& -2.376682& 0.9564& 0.0436& 0.2223 \\
+W4 & Water & 6.635693& -2.404220& 0.9675& 0.0325& 0.1658 \\
+W5 & Water & 7.877199& -2.392275& 0.9627& 0.0373& 0.1903 \\
+E1 & Energy & 6.905724& -2.431666& 0.9786& 0.0214& 0.1318 \\
+E2 & Energy & 7.530150& -2.414581& 0.9717& 0.0283& 0.1741 \\
+E3 & Energy & 7.073586& -2.448986& 0.9855& 0.0145& 0.0889 \\
+E4 & Energy & 5.866990& -2.240398& 0.9016& 0.0984& 0.6052 \\
+F1 & Food & 7.017766& -2.476889& 0.9968& 0.0032& 0.0593 \\
+F2 & Food & 6.983339& -2.429771& 0.9778& 0.0222& 0.4080 \\
+F3 & Food & 6.839873& -2.432853& 0.9791& 0.0209& 0.3852 \\
+F4 & Food & 6.998815& -2.464979& 0.9920& 0.0080& 0.1475 \\
+L1 & Land & 6.847019& -2.430415& 0.9781& 0.0219& 0.1313 \\
+L2 & Land & 6.613275& -2.328780& 0.9372& 0.0628& 0.3763 \\
+L3 & Land & 6.857348& -2.425199& 0.9760& 0.0240& 0.1439 \\
+L4 & Land & 6.484013& -2.340318& 0.9418& 0.0582& 0.3485 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S4.2 Worked entropy example: $W_1$}
+The 12-year $W_1$ quantified values (first column of Table~\ref{tab:S3a}) sum to
+$\sum_i H_{i,W_1}=5.809033$, so the proportions $p_{ij}=H_{ij}/\sum_i H_{ij}$ are
+2013: 0.0743, 2014: 0.0565, 2015: 0.0634, 2016: 0.0065, 2017: 0.0551, 2018: 0.0865,
+2019: 0.0739, 2020: 0.1150, 2021: 0.1082, 2022: 0.1627, 2023: 0.0534, 2024: 0.1445.
+Their log-weighted sum is $\sum_i p_i\ln p_i=-2.347951$ (second column of
+Table~\ref{tab:S4a}). Dividing by $\ln 12=2.484907$ gives the entropy
+$e_{W_1}=2.347951/2.484907=0.9449$; the deviation degree is
+$d_{W_1}=1-e_{W_1}=0.0551$, and dividing by the water block sum
+$\sum_{k\in W}d_k=0.195881$ gives $\omega_{W_1}=0.055115/0.195881=0.2814$.
+
+\subsection{S4.3 Worked examples: the largest and the smallest weight}
+For $E_4$, $\sum_i H_{i,E_4}=5.866990$ and $\sum_i p_i\ln p_i=-2.240398$, giving
+$e_{E_4}=0.9016$ and $d_{E_4}=0.0984$; dividing by the energy block sum
+$\sum_{k\in E}d_k=0.162580$ gives $\omega_{E_4}=0.098397/0.162580=0.6052$, the largest
+weight in the system. For $F_1$, $\sum_i H_{i,F_1}=7.017766$ and
+$\sum_i p_i\ln p_i=-2.476889$, giving $e_{F_1}=0.9968$, $d_{F_1}=0.003227$ and
+$\omega_{F_1}=0.003227/0.054382=0.0593$, the smallest. The ordering is the inverse of
+that of $e_j$: the new-energy share varies most across years (CV of $H$ equal to
+0.6622, Table~\ref{tab:S3d}) and therefore carries 0.605 of the energy weight,
+whereas $F_1$ (CV 0.1264) carries 0.059 of the food weight.
+
+\section{S5 Subsystem and composite indices}
+
+The subsystem indices are weighted sums of the quantified values over the four indicator sets $J_w$, $J_e$, $J_f$ and $J_l$, with indicator-level weights $\omega_j$:
+\begin{equation}
+I_{w,i}=\sum_{j\in J_w}\omega_j H_{ij},\quad
+I_{e,i}=\sum_{j\in J_e}\omega_j H_{ij},\quad
+I_{f,i}=\sum_{j\in J_f}\omega_j H_{ij},\quad
+I_{l,i}=\sum_{j\in J_l}\omega_j H_{ij}.
+\end{equation}
+The composite index gives the four subsystems equal weight:
+\begin{equation}
+T=\frac{1}{4}(I_w+I_e+I_f+I_l).
+\end{equation}
+
+
+\subsection{S5.1 Worked example: all four subsystems and the composite, 2013}
+Inserting the weights of Table~\ref{tab:S4a} and the quantified values of
+Tables~\ref{tab:S3a}--\ref{tab:S3c}, term by term:
+\begin{align*}
+I_w &= 0.281369(0.431380)+0.140212(0.391872)+0.222343(0.864357)\\
+&\quad +0.165768(0.713791)+0.190308(0.162766)=0.5178,\\
+I_e &= 0.131786(0.636919)+0.174076(0.562513)\\
+&\quad +0.088912(0.438460)+0.605225(0.030207)=0.2391,\\
+I_f &= 0.059333(0.717730)+0.408005(0.242602)\\
+&\quad +0.385194(0.275159)+0.147468(0.294671)=0.2910,\\
+I_l &= 0.131332(0.802962)+0.376286(0.852859)\\
+&\quad +0.143904(0.743058)+0.348478(0.133231)=0.5797,
+\end{align*}
+and the composite index is the unweighted mean of the four,
+\begin{equation*}
+T=\frac{I_w+I_e+I_f+I_l}{4}=\frac{0.517805+0.239123+0.291012+0.579731}{4}=\frac{1.627671}{4}=0.4069.
+\end{equation*}
+
+\subsection{S5.2 Worked example: all four subsystems and the composite, 2024}
+The same multiplications for 2024 give
+\begin{align*}
+I_w &= 0.281369(0.839641)+0.140212(0.203516)+0.222343(0.195089)\\
+&\quad +0.165768(0.897379)+0.190308(0.797739)=0.6087,\\
+I_e &= 0.131786(0.835583)+0.174076(0.148872)\\
+&\quad +0.088912(0.603997)+0.605225(0.937086)=0.7569,\\
+I_f &= 0.059333(0.599804)+0.408005(0.773726)\\
+&\quad +0.385194(0.849017)+0.147468(0.613627)=0.7688,\\
+I_l &= 0.131332(0.320503)+0.376286(0.165064)\\
+&\quad +0.143904(0.718088)+0.348478(0.888760)=0.5173,
+\end{align*}
+and the composite is the mean of the four,
+$T=(0.608734+0.756884+0.768799+0.517253)/4=2.651670/4=0.6629$.
+
+\begin{table}[htbp]\centering\small\caption{Subsystem indices $I_w,I_e,I_f,I_l$ and composite index $T$, 2013--2024.}\label{tab:S5a}
+\begin{tabular}{lrrrrr}
+\toprule
+Year & $I_w$ & $I_e$ & $I_f$ & $I_l$ & $T$ \\
+\midrule
+ 2013& 0.5178& 0.2391& 0.2910& 0.5797& 0.4069 \\
+ 2014& 0.4885& 0.2875& 0.3728& 0.5532& 0.4255 \\
+ 2015& 0.5814& 0.3072& 0.4172& 0.5655& 0.4678 \\
+ 2016& 0.4397& 0.4327& 0.4909& 0.5836& 0.4867 \\
+ 2017& 0.5224& 0.4352& 0.5547& 0.5976& 0.5275 \\
+ 2018& 0.5980& 0.5179& 0.5999& 0.6297& 0.5864 \\
+ 2019& 0.5978& 0.4905& 0.6247& 0.5807& 0.5734 \\
+ 2020& 0.6611& 0.6383& 0.6658& 0.5622& 0.6319 \\
+ 2021& 0.6397& 0.7913& 0.7151& 0.4250& 0.6428 \\
+ 2022& 0.6507& 0.7553& 0.7029& 0.5248& 0.6584 \\
+ 2023& 0.4658& 0.7486& 0.7286& 0.5147& 0.6144 \\
+ 2024& 0.6087& 0.7569& 0.7688& 0.5173& 0.6629 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\section{S6 Coupling degree and coupling coordination degree}
+
+The four-subsystem coupling degree is
+\begin{equation}
+C=4\sqrt[4]{\frac{I_w I_e I_f I_l}{(I_w+I_e+I_f+I_l)^4}},
+\end{equation}
+and the coupling coordination degree is
+\begin{equation}
+D=\sqrt{C\,T}.
+\end{equation}
+
+
+\subsection{S6.1 Worked example, 2013}
+$I_w=0.5178$, $I_e=0.2391$, $I_f=0.2910$, $I_l=0.5797$. The product is
+$I_wI_eI_fI_l=0.0209$ and $\sum I=1.6277$, giving
+$C=0.9343$ and $D=\sqrt{CT}=0.6166$.
+
+\begin{table}[htbp]\centering\small\caption{Coupling degree $C$, coupling coordination degree $D$ and coordination grade, 2013--2024.}\label{tab:S6a}
+\begin{tabular}{lrrl}
+\toprule
+Year & $C$ & $D$ & Grade \\
+\midrule
+2013 & 0.9343& 0.6166& Primary \\
+2014 & 0.9695& 0.6423& Primary \\
+2015 & 0.9685& 0.6731& Primary \\
+2016 & 0.9927& 0.6951& Primary \\
+2017 & 0.9933& 0.7238& Intermediate \\
+2018 & 0.9974& 0.7648& Intermediate \\
+2019 & 0.9959& 0.7557& Intermediate \\
+2020 & 0.9977& 0.7940& Intermediate \\
+2021 & 0.9743& 0.7914& Intermediate \\
+2022 & 0.9910& 0.8078& Good \\
+2023 & 0.9787& 0.7755& Intermediate \\
+2024 & 0.9869& 0.8089& Good \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S6.2 Worked example, 2024}
+With $I_w=0.608734$, $I_e=0.756884$, $I_f=0.768799$ and $I_l=0.517253$, the product is
+$I_wI_eI_fI_l=0.183220$ and $\sum_s I_s=2.651670$, so
+$C=4\,(0.183220/2.651670^4)^{1/4}=4\,(0.003706)^{1/4}=0.9869$; with $T=0.662917$ the
+coordination degree is
+$D=\sqrt{CT}=\sqrt{0.986924\times0.662917}=\sqrt{0.654249}=0.8089$ (grade: good,
+Section S6.3).
+
+\subsection{S6.3 Grading standards}
+Coupling degree: low-level $0\le C<0.3$, medium-level $0.3\le C<0.7$, high-level
+$0.7\le C\le1$. Coordination degree: disordered $0\le D<0.4$, near-disordered
+$0.4\le D<0.5$, barely coordinated $0.5\le D<0.6$, primary $0.6\le D<0.7$,
+intermediate $0.7\le D<0.8$, good $0.8\le D<0.9$, superior $0.9\le D\le1$.
+
+
+\section{S7 Obstacle degree model}
+
+The obstacle model uses three variables: the factor contribution $F_{ij}$, taken as the
+entropy weight $\omega_j$; the indicator deviation $I_{ij}=1-H_{ij}$; and the obstacle
+degree
+\begin{equation}
+M_{ij}=\frac{F_{ij}I_{ij}}{\sum_{j=1}^{n}F_{ij}I_{ij}}.
+\end{equation}
+Crucially, $M_{ij}$ is evaluated year by year: the denominator $\sum_jF_{ij}I_{ij}$ uses
+that year's own deviations. The obstacle matrix $M$ is given in Tables~\ref{tab:S7a}--\ref{tab:S7c};
+each row sums to one.
+
+\subsection{S7.1 Worked example: $W_1$, 2013}
+For $W_1$ in 2013 the factor contribution is $F_{W_1}=\omega_{W_1}=0.2814$ and the
+indicator deviation is $I_{W_1}=1-H_{W_1,2013}=1-0.4314=0.5686$, so the product is
+$F I=0.2814\times0.5686=0.1600$. The 2013 denominator over all 17 indicators is
+$\sum_j F_jI_j=2.372329$, hence
+$M_{W_1,2013}=0.1600/2.372329=0.0674$.
+
+\emph{Second example: $E_4$, 2013 (largest single obstacle).} With
+$F_{E_4}=\omega_{E_4}=0.605225$ and $I_{E_4}=1-H_{E_4,2013}=1-0.030207=0.969793$, the
+numerator is $F I=0.605225\times0.969793=0.586944$; dividing by the same 2013
+denominator $2.372329$ gives $M_{E_4,2013}=0.2474$.
+
+\emph{Subsystem aggregation.} The subsystem-layer obstacle degree sums the indicator
+values of the five water indicators in 2013,
+$M_{w,2013}=\sum_{j\in W}M_{j,2013}=0.203258=0.2033$; because the 17 indicator values
+already sum to one, this sum is also the water share $S_{w,2013}=0.2033$
+(Table~\ref{tab:S7e}). The 12-year mean obstacle degree in Table~\ref{tab:S7d} is the
+column mean $\bar M_j=\tfrac{1}{12}\sum_{i=1}^{12}M_{ij}$; the four largest means
+($E_4=0.1607$, $L_2=0.1092$, $F_2=0.0926$, $F_3=0.0897$) sum to $0.452256$, i.e.\
+45.2\% of the total mean obstacle degree.
+
+\begin{table}[htbp]\centering\small\caption{Obstacle degree $M$: water subsystem, by year.}\label{tab:S7a}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Code & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+W1 & 0.0674& 0.0822& 0.0835& 0.1318& 0.1012& 0.0846& 0.0941& 0.0635& 0.0731& 0.0113& 0.1258& 0.0335 \\
+W2 & 0.0359& 0.0371& 0.0129& 0.0195& 0.0215& 0.0213& 0.0108& 0.0230& 0.0318& 0.0577& 0.0580& 0.0828 \\
+W3 & 0.0127& 0.0070& 0.0255& 0.0347& 0.0381& 0.0483& 0.0545& 0.0535& 0.0572& 0.1299& 0.1216& 0.1327 \\
+W4 & 0.0200& 0.0230& 0.0566& 0.0484& 0.0650& 0.0763& 0.0479& 0.0507& 0.0527& 0.0277& 0.0217& 0.0126 \\
+W5 & 0.0672& 0.0733& 0.0182& 0.0385& 0.0269& 0.0124& 0.0284& 0.0395& 0.0373& 0.0291& 0.0192& 0.0285 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Obstacle degree $M$: energy subsystem, by year.}\label{tab:S7b}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Code & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+E1 & 0.0202& 0.0244& 0.0506& 0.0225& 0.0257& 0.0262& 0.0543& 0.0481& 0.0272& 0.0316& 0.0353& 0.0161 \\
+E2 & 0.0321& 0.0209& 0.0221& 0.0231& 0.0259& 0.0291& 0.0188& 0.0154& 0.0281& 0.0692& 0.0807& 0.1099 \\
+E3 & 0.0210& 0.0244& 0.0307& 0.0077& 0.0129& 0.0165& 0.0183& 0.0218& 0.0228& 0.0245& 0.0223& 0.0261 \\
+E4 & 0.2474& 0.2403& 0.2221& 0.2230& 0.2343& 0.2196& 0.2071& 0.1603& 0.0679& 0.0537& 0.0247& 0.0282 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Obstacle degree $M$: food and land subsystems, by year.}\label{tab:S7c}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Code & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+F1 & 0.0071& 0.0081& 0.0092& 0.0127& 0.0145& 0.0153& 0.0173& 0.0224& 0.0182& 0.0180& 0.0160& 0.0176 \\
+F2 & 0.1303& 0.1319& 0.1187& 0.0919& 0.0900& 0.0773& 0.0825& 0.0827& 0.0809& 0.0919& 0.0643& 0.0685 \\
+F3 & 0.1177& 0.1023& 0.1104& 0.1145& 0.1010& 0.1154& 0.0873& 0.1012& 0.0619& 0.0647& 0.0573& 0.0431 \\
+F4 & 0.0438& 0.0307& 0.0354& 0.0288& 0.0301& 0.0338& 0.0328& 0.0206& 0.0384& 0.0427& 0.0384& 0.0423 \\
+L1 & 0.0109& 0.0125& 0.0144& 0.0168& 0.0199& 0.0248& 0.0370& 0.0515& 0.0560& 0.0616& 0.0555& 0.0662 \\
+L2 & 0.0233& 0.0322& 0.0365& 0.0418& 0.0491& 0.0604& 0.0784& 0.1012& 0.2174& 0.2312& 0.2060& 0.2330 \\
+L3 & 0.0156& 0.0161& 0.0174& 0.0513& 0.0524& 0.0591& 0.0499& 0.0511& 0.0359& 0.0238& 0.0275& 0.0301 \\
+L4 & 0.1273& 0.1335& 0.1359& 0.0929& 0.0915& 0.0796& 0.0804& 0.0935& 0.0931& 0.0311& 0.0257& 0.0288 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Mean obstacle degree ranked over 2013--2024 (year-by-year calculation).}\label{tab:S7d}
+\begin{tabular}{lr}
+\toprule
+Code & Mean $M$ \\
+\midrule
+$E4$ & 0.1607 \\
+$L2$ & 0.1092 \\
+$F2$ & 0.0926 \\
+$F3$ & 0.0897 \\
+$L4$ & 0.0844 \\
+$W1$ & 0.0794 \\
+$W3$ & 0.0596 \\
+$W4$ & 0.0419 \\
+$E2$ & 0.0396 \\
+$L3$ & 0.0358 \\
+$L1$ & 0.0356 \\
+$W5$ & 0.0349 \\
+$F4$ & 0.0348 \\
+$W2$ & 0.0344 \\
+$E1$ & 0.0318 \\
+$E3$ & 0.0208 \\
+$F1$ & 0.0147 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Subsystem share of total obstacle degree, 2013--2024.}\label{tab:S7e}
+\begin{tabular}{lrrrr}
+\toprule
+Year & Water & Energy & Food & Land \\
+\midrule
+ 2013& 0.2033& 0.3207& 0.2989& 0.1772 \\
+ 2014& 0.2226& 0.3101& 0.2729& 0.1944 \\
+ 2015& 0.1967& 0.3255& 0.2738& 0.2041 \\
+ 2016& 0.2729& 0.2763& 0.2480& 0.2028 \\
+ 2017& 0.2527& 0.2988& 0.2356& 0.2129 \\
+ 2018& 0.2430& 0.2914& 0.2418& 0.2238 \\
+ 2019& 0.2357& 0.2986& 0.2200& 0.2457 \\
+ 2020& 0.2302& 0.2456& 0.2269& 0.2973 \\
+ 2021& 0.2522& 0.1460& 0.1994& 0.4024 \\
+ 2022& 0.2557& 0.1791& 0.2174& 0.3478 \\
+ 2023& 0.3463& 0.1630& 0.1760& 0.3147 \\
+ 2024& 0.2902& 0.1803& 0.1715& 0.3580 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S7.2 Denominators of the yearly normalization}
+The definition at the head of Section S7 normalizes each year by its own denominator
+$D_i=\sum_{j=1}^{17}F_{ij}I_{ij}=\sum_{j=1}^{17}\omega_j(1-H_{ij})$; the 12 values are
+listed in Table~\ref{tab:S7f}. They fall from 2.372329 in 2013 to 1.348330 in 2024 as
+the weighted deviations shrink. Any entry of Tables~\ref{tab:S7a}--\ref{tab:S7c} is
+recovered as $\omega_j(1-H_{ij})/D_i$; for example, for $W_3$ in 2024,
+$0.222343(1-0.195089)/1.348330=0.1327$, and for $L_2$ in 2024,
+$0.376286(1-0.165064)/1.348330=0.2330$, the largest obstacle degree of that year.
+
+\begin{table}[htbp]\centering\small\caption{Yearly normalization denominator $\sum_j\omega_j(1-H_{ij})$ of the obstacle degree.}\label{tab:S7f}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Year & $\sum_j F_{ij}I_{ij}$ \\
+\midrule
+ 2013& 2.372329 \\
+ 2014& 2.298060 \\
+ 2015& 2.128621 \\
+ 2016& 2.053019 \\
+ 2017& 1.890086 \\
+ 2018& 1.654448 \\
+ 2019& 1.706354 \\
+ 2020& 1.472524 \\
+ 2021& 1.428952 \\
+ 2022& 1.366244 \\
+ 2023& 1.542338 \\
+ 2024& 1.348330 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S7.3 Summary of leading obstacles}
+The four leading indicators by mean obstacle degree are $E_4$=0.1607,
+$L_2$=0.1092, $F_2$=0.0926, $F_3$=0.0897; together they
+account for 0.4523 of the summed obstacle degree (45.2\%). $E_4$ falls from 0.2474 in 2013 to 0.0282 in 2024, while $L_2$ rises
+from 0.0233 to 0.2330. The energy subsystem share moves from 0.3207 to 0.1803, and
+the land share from 0.1772 to 0.3580.
+
+
+\section{S8 Change decomposition and attribution}
+
+Because the composite is the equal-weight mean $T=\tfrac14\sum_s I_s$, the total change
+$\Delta T=T_{2024}-T_{2013}$ splits exactly into four subsystem contributions,
+\begin{equation}
+\Delta T_s=\frac{I_{s,2024}-I_{s,2013}}{4},\qquad \sum_{s}\Delta T_s=\Delta T.
+\end{equation}
+Two share conventions are reported. The \emph{net share} divides by the total composite
+change (the ring chart in Fig.~7c),
+\begin{equation}
+N_s=\frac{\Delta T_s}{\Delta T},
+\end{equation}
+and the \emph{absolute-contribution share} divides by the sum of absolute subsystem
+changes (Table~\ref{tab:S8a}), with the negative land subsystem keeping its sign,
+\begin{equation}
+A_s=\frac{\Delta T_s}{\sum_{s'}|\Delta T_{s'}|}.
+\end{equation}
+The same split is applied to three non-overlapping sub-periods, each using its own first
+and last year,
+\begin{equation}
+\Delta T_s^{(p)}=\frac{I_{s,b_p}-I_{s,a_p}}{4},\qquad
+(a_p,b_p)=(2013,2016),\ (2017,2020),\ (2021,2024),
+\end{equation}
+and to consecutive years,
+\begin{equation}
+\Delta I_{s,t}=I_{s,t}-I_{s,t-1},\qquad \Delta T_t=\frac14\sum_s \Delta I_{s,t}.
+\end{equation}
+Table~\ref{tab:S8c} lists the increments $\Delta I_{s,t}$ of the subsystem indices
+themselves (not divided by four); the composite increment $\Delta T_t$ is one quarter of
+their sum.
+
+\begin{table}[htbp]\centering\small\caption{Endpoint decomposition of the composite change, 2013--2024: contribution, net share and absolute-contribution share.}\label{tab:S8a}
+\begin{tabular}{lrrr}
+\toprule
+Subsystem & Contribution $\Delta T_s$ & Net share & Abs. share \\
+\midrule
+Water & 0.0227& 0.0888& 0.0791 \\
+Energy & 0.1294& 0.5056& 0.4506 \\
+Food & 0.1194& 0.4666& 0.4158 \\
+Land & -0.0156& -0.0610& -0.0544 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Subsystem contributions by non-overlapping sub-period. Each period uses its own first and last year: 2013$\to$2016, 2017$\to$2020, 2021$\to$2024.}\label{tab:S8b}
+\begin{tabular}{lrrrr}
+\toprule
+Period & Water & Energy & Food & Land \\
+\midrule
+2013--2016 & -0.0195& 0.0484& 0.0500& 0.0010 \\
+2017--2020 & 0.0347& 0.0508& 0.0278& -0.0088 \\
+2021--2024 & -0.0077& -0.0086& 0.0134& 0.0231 \\
+\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\caption{Annual composite increment $\Delta T$ and subsystem increments.}\label{tab:S8c}
+\begin{tabular}{lrrrrr}
+\toprule
+Year & $\Delta T$ & $\Delta I_w$ & $\Delta I_e$ & $\Delta I_f$ & $\Delta I_l$ \\
+\midrule
+ 2013& --& --& --& --& -- \\
+ 2014& 0.0186& -0.0293& 0.0483& 0.0818& -0.0265 \\
+ 2015& 0.0424& 0.0929& 0.0198& 0.0445& 0.0123 \\
+ 2016& 0.0189& -0.1417& 0.1255& 0.0737& 0.0181 \\
+ 2017& 0.0407& 0.0827& 0.0025& 0.0637& 0.0140 \\
+ 2018& 0.0589& 0.0757& 0.0827& 0.0453& 0.0321 \\
+ 2019& -0.0130& -0.0003& -0.0274& 0.0247& -0.0490 \\
+ 2020& 0.0585& 0.0633& 0.1478& 0.0411& -0.0185 \\
+ 2021& 0.0109& -0.0214& 0.1530& 0.0492& -0.1373 \\
+ 2022& 0.0157& 0.0110& -0.0360& -0.0121& 0.0999 \\
+ 2023& -0.0440& -0.1848& -0.0067& 0.0256& -0.0102 \\
+ 2024& 0.0485& 0.1429& 0.0083& 0.0402& 0.0026 \\
+\bottomrule
+\end{tabular}\end{table}
+
+The two negative years are 2019 ($\Delta T=-0.0130$) and 2023 ($\Delta T=-0.0440$).
+The land-removed counterfactual for 2024 is
+$T_{-L}=(I_w+I_e+I_f)/3=0.7115$.
+
+\emph{Worked endpoint arithmetic.} The endpoint changes of the four subsystem indices are
+$\Delta I_w=0.6087-0.5178=0.0909$, $\Delta I_e=0.7569-0.2391=0.5178$,
+$\Delta I_f=0.7688-0.2910=0.4778$ and $\Delta I_l=0.5173-0.5797=-0.0624$; dividing each
+by four gives $\Delta T_w=0.0227$, $\Delta T_e=0.1294$, $\Delta T_f=0.1194$ and
+$\Delta T_l=-0.0156$, which add to $\Delta T=0.2560=T_{2024}-T_{2013}=0.6629-0.4069$.
+The net shares are $0.0227/0.2560=0.0888$, $0.1294/0.2560=0.5056$,
+$0.1194/0.2560=0.4666$ and $-0.0156/0.2560=-0.0610$; the absolute-contribution shares
+divide the same four contributions by $\sum_s|\Delta T_s|=0.2872$, giving 0.0791,
+0.4506, 0.4158 and $-0.0544$.
+
+\emph{Worked sub-period arithmetic.} For 2017--2020, for instance,
+$\Delta T_w=(0.6611-0.5224)/4=0.0347$ and $\Delta T_l=(0.5622-0.5976)/4=-0.0088$; the
+other cells of Table~\ref{tab:S8b} follow in the same way from the first and last year
+of each sub-period.
+
+\subsection{S8.1 Growth rates and largest annual changes}
+Three growth measures are computed for each series $X\in\{I_w,I_e,I_f,I_l,T\}$:
+\begin{equation}
+G_X=\frac{X_{2024}}{X_{2013}}-1,\qquad
+g_X=\left(\frac{X_{2024}}{X_{2013}}\right)^{1/11}-1,\qquad
+g_{X,t}=\frac{X_t-X_{t-1}}{X_{t-1}},
+\end{equation}
+where $G_X$ is the cumulative growth over 2013--2024, $g_X$ the average annual growth over
+the eleven year-on-year steps, and $g_{X,t}$ the annual growth in year $t$
+(Table~\ref{tab:S8d}).
+
+\begin{table}[htbp]\centering\small\caption{Cumulative growth, average annual growth and the largest single-year rise and fall of each series.}\label{tab:S8d}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Series & Cumulative & Average annual & Largest rise & Year & Largest fall & Year \\
+\midrule
+Water & 17.56\%& 1.48\%& 30.67\%& 2024& $-28.40$\%& 2023 \\
+Energy & 216.52\%& 11.04\%& 40.84\%& 2016& $-5.29$\%& 2019 \\
+Food & 164.18\%& 9.23\%& 28.10\%& 2014& $-1.70$\%& 2022 \\
+Land & -10.78\%& -1.03\%& 23.50\%& 2022& $-24.41$\%& 2021 \\
+Composite $T$ & 62.91\%& 4.54\%& 11.17\%& 2018& $-6.69$\%& 2023 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\emph{Worked growth arithmetic.} The composite grows cumulatively by
+$0.662917/0.406918-1=0.6291$ (62.91\%) and at an average annual rate of
+$(0.662917/0.406918)^{1/11}-1=0.0454$ (4.54\%). Energy grows at
+$(0.756884/0.239123)^{1/11}-1=0.1104$ (11.04\%) per year and food at
+$(0.768799/0.291012)^{1/11}-1=0.0923$ (9.23\%), whereas land declines at
+$(0.517253/0.579731)^{1/11}-1=-0.0103$ ($-1.03\%$). The largest single-year fall of any
+series is that of the water index in 2023,
+$(0.465848-0.650655)/0.650655=-0.2840$ (a fall of 0.1848 index points,
+Table~\ref{tab:S8c}).
+
+
+\section{S9 Sensitivity and robustness}
+
+\subsection{S9.1 Definitions}
+Let $I_{s,t}$ be the index of subsystem $s\in\{w,e,f,l\}$ in year $t$ (2013--2024) with
+12-year mean $\bar I_s$. The raw coefficient of variation uses the population standard
+deviation,
+\begin{equation}
+\mathrm{CV}_s=\frac{\sigma_s}{\bar I_s},\qquad
+\sigma_s=\sqrt{\frac{1}{12}\sum_{t=1}^{12}(I_{s,t}-\bar I_s)^2}.
+\end{equation}
+A linear trend is fitted to each series by ordinary least squares,
+\begin{equation}
+I_{s,t}=\alpha_s+\beta_s t+\varepsilon_{s,t},\qquad
+\beta_s=\frac{\sum_t (t-\bar t)(I_{s,t}-\bar I_s)}{\sum_t (t-\bar t)^2},\qquad
+\alpha_s=\bar I_s-\beta_s\bar t,
+\end{equation}
+with coefficient of determination
+\begin{equation}
+R_s^2=1-\frac{\sum_t\hat\varepsilon_{s,t}^2}{\sum_t (I_{s,t}-\bar I_s)^2},
+\end{equation}
+and the detrended coefficient of variation replaces the standard deviation by the
+population standard deviation of the residuals, divided by the original mean,
+\begin{equation}
+\mathrm{CV}_s^{\mathrm{det}}=\frac{\sigma(\hat\varepsilon_s)}{\bar I_s}.
+\end{equation}
+
+\subsection{S9.2 Worked example: the water subsystem}
+For $I_w$ over 2013--2024 the mean is 0.564297 and the population standard deviation is
+0.071833, giving $\mathrm{CV}_w=0.071833/0.564297=0.1273$. The least-squares fit is
+$\hat I_{w,t}=0.512427+0.009431\,t$ (slope 0.009431 per year) with $R_w^2=0.2054$; the
+residual standard deviation is 0.064032, so
+$\mathrm{CV}_w^{\mathrm{det}}=0.064032/0.564297=0.1135$. The same calculations for the
+four subsystems and for the composite are summarised in Table~\ref{tab:S9a}; the
+composite itself has $R_T^2=0.9081$.
+
+\begin{table}[htbp]\centering\small\caption{Raw CV, detrended CV and trend $R^2$ by subsystem and for the composite.}\label{tab:S9a}
+\begin{tabular}{lrrr}
+\toprule
+Series & Raw CV & Detrended CV & Trend $R^2$ \\
+\midrule
+Water & 0.1273& 0.1135& 0.2054 \\
+Energy & 0.3603& 0.0950& 0.9305 \\
+Food & 0.2559& 0.0574& 0.9497 \\
+Land & 0.0911& 0.0765& 0.2951 \\
+Composite $T$ & 0.1576& 0.0478& 0.9081 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S9.3 Leave-one-subsystem-out}
+The leave-one-out counterfactual for 2024 removes one subsystem from the equal-weight
+mean:
+\begin{equation}
+T^{(-s)}_{2024}=\frac{1}{3}\sum_{s'\neq s} I_{s',2024}.
+\end{equation}
+Removing water gives $(0.756884+0.768799+0.517253)/3=0.6810$, removing energy
+$(0.608734+0.768799+0.517253)/3=0.6316$, removing food
+$(0.608734+0.756884+0.517253)/3=0.6276$ and removing land
+$(0.608734+0.756884+0.768799)/3=0.7115$, against the full 2024 value of 0.6629
+(Table~\ref{tab:S9b}).
+
+\begin{table}[htbp]\centering\small\caption{2024 composite index under leave-one-subsystem-out.}\label{tab:S9b}
+\begin{tabular}{lr}
+\toprule
+Subsystem removed & 2024 $T$ \\
+\midrule
+Water & 0.6810 \\
+Energy & 0.6316 \\
+Food & 0.6276 \\
+Land & 0.7115 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S9.4 Variance share}
+Because $T=\tfrac14\sum_s I_s$, $\sum_s\mathrm{Cov}(I_s,T)=\mathrm{Cov}(4T,T)=4\,\mathrm{Var}(T)$,
+so the shares
+\begin{equation}
+V_s=\frac{\mathrm{Cov}(I_s,T)}{4\,\mathrm{Var}(T)}
+\end{equation}
+sum to one exactly. Over 2013--2024 $\mathrm{Var}(T)=0.0077063$ (population variance),
+$4\,\mathrm{Var}(T)=0.0308250$, and the covariances are
+$\mathrm{Cov}(I_w,T)=0.0040403$, $\mathrm{Cov}(I_e,T)=0.0161671$,
+$\mathrm{Cov}(I_f,T)=0.0127056$ and $\mathrm{Cov}(I_l,T)=-0.0020879$. Dividing by
+0.0308250 gives $V_w=0.1311$, $V_e=0.5245$, $V_f=0.4122$ and $V_l=-0.0677$, which sum
+to 1.0000 (Table~\ref{tab:S9c}).
+
+\begin{table}[htbp]\centering\small\caption{Share of composite index variance, $V_k=\mathrm{Cov}(I_k,T)/(4\,\mathrm{Var}(T))$.}\label{tab:S9c}
+\begin{tabular}{lr}
+\toprule
+Subsystem & Variance share \\
+\midrule
+Water & 0.1311 \\
+Energy & 0.5245 \\
+Food & 0.4122 \\
+Land & -0.0677 \\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{S9.5 Sensitivity to the new-energy share}
+The 2024 new-energy share $E_4$ was varied on a grid from 4.00\% to 22.00\% in steps of
+0.01 percentage point. At each grid value $H_{E_4}$ is evaluated from the membership
+function of Section S3.1, the energy index is updated to
+$I_e(x)=I_{e,2024}-\omega_{E_4}H_{E_4,2024}+\omega_{E_4}H_{E_4}(x)$ with all other terms
+unchanged, and $T$, $C$ and $D$ are updated. Inside the good segment
+($d\le x\le e$, $d=16.6788$, $e=21.8160$) the membership is linear,
+$H_{E_4}(x)=0.8+0.2(x-d)/(e-d)$, so $T(x)=[A+\omega_{E_4}H_{E_4}(x)]/4$ with
+$A=I_{w,2024}+I_{f,2024}+I_{l,2024}+I_{e,2024}-\omega_{E_4}H_{E_4,2024}=2.084521$.
+Setting $T(x)$ equal to the 2013--2023 maximum $0.658439$ (reached in 2022) gives
+$H_{E_4}=(4\times0.658439-2.084521)/0.605225=0.9075$ and
+$x=16.6788+5.1372\,(0.9075-0.8)/0.2=19.44\%$; solving
+$D(x)=\sqrt{C(x)T(x)}=0.8000$ numerically gives $x=17.49\%$. The grid values in
+Table~\ref{tab:S9d} list both thresholds to 0.01 percentage point.
+
+\begin{table}[htbp]\centering\small\caption{Sensitivity of the 2024 composite $T$ and coordination $D$ to the new-energy share $E_4$ (0.01-percentage-point grid).}\label{tab:S9d}
+\begin{tabular}{rrr}
+\toprule
+$E_4$ (\%) & $T_{2024}$ & $D_{2024}$ \\
+\midrule
+4.60 & 0.5257& 0.6883 \\
+7.20 & 0.5580& 0.7311 \\
+11.50 & 0.6114& 0.7774 \\
+16.70 & 0.6423& 0.7973 \\
+17.49 & 0.6470& 0.8000 \\
+19.44 & 0.6584& 0.8064 \\
+20.20 & 0.6629& 0.8089 \\
+\bottomrule
+\end{tabular}\end{table}
+
+The 2024 composite exceeds the 2013--2023 maximum once $E_4$ reaches 19.44\% (analytic
+membership inversion; 0.01-grid value 19.44\%), and coordination stays at or above 0.80 from
+17.49\% on the 0.01-percentage-point grid. The water subsystem's largest annual fall is
+$\Delta I_w=-0.1848$ in 2023 (Table~\ref{tab:S8c}).
+
+\section{S10 Data-to-figure mapping}
+
+Table~\ref{tab:S10a} lists, for each panel of Figs.~4--9, the indicator block or derived
+index used and the computational step.
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Mapping of Figs.~4--9 panels to the data and computational steps.}\label{tab:S10a}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.05in}>{\raggedright\arraybackslash}p{3.65in}@{}}
+\toprule
+Panel & Data used & Computational step \\
+\midrule
+Fig.~4A & 17 quantified values $H$ & Table~\ref{tab:S3a}--\ref{tab:S3c}; box/dot display by subsystem. \\
+Fig.~4B & Entropy weights $\omega_j$ & Table~\ref{tab:S4a}; bar chart of the 17 weights. \\
+Fig.~4C & Correlation matrix of $H$ & Pearson correlations of the 12$\times$17 $H$ matrix. \\
+Fig.~4D & Weight vs indicator CV & Weights (Table~\ref{tab:S4a}) against CV of each $H$ series. \\
+Fig.~4E & Weight composition by subsystem & Within-subsystem shares of $\omega$; Tables~\ref{tab:S1a}, \ref{tab:S4a}. \\
+Fig.~4F & $H$ distribution by subsystem & Distributions of Tables~\ref{tab:S3a}--\ref{tab:S3c} by subsystem. \\
+Fig.~5A & $I_w,I_e,I_f,I_l,T$ & Table~\ref{tab:S5a}; line series 2013--2024. \\
+Fig.~5B & Rebased indices & Each subsystem index rebased to 2013=100. \\
+Fig.~5C & Index distributions & Box plots of the four subsystem indices and $T$. \\
+Fig.~5D & Radar 2013 vs 2024 & Radar of $I_w,I_e,I_f,I_l$ at endpoints. \\
+Fig.~5E & Annual $\Delta T$ & Table~\ref{tab:S8c}; bar chart of composite increments. \\
+Fig.~5F & Endpoint subsystem change & $I_{s,2024}-I_{s,2013}$; Table~\ref{tab:S8b}. \\
+Fig.~6A & $C$ and $D$ & Table~\ref{tab:S6a}; two line series. \\
+Fig.~6B & Subsystem range & max$(I_s)-\min(I_s)$ by year from Table~\ref{tab:S5a}. \\
+Fig.~6C & $D$ against $T$ & Scatter of Table~\ref{tab:S6a} $D$ vs Table~\ref{tab:S5a} $T$. \\
+Fig.~6D & $D$ against range & Scatter of coordination against subsystem range. \\
+Fig.~6E & Subsystem ranks & Yearly rank of $I_w,I_e,I_f,I_l$. \\
+Fig.~6F & Coordination by sub-period & Mean $D$ over 2013--2016, 2017--2020 and 2021--2024 from Table~\ref{tab:S6a} (0.6568, 0.7596, 0.7959). \\
+Fig.~7A & Decomposition waterfall & Endpoint contributions, Table~\ref{tab:S8a}. \\
+Fig.~7B & Sub-period contributions & Table~\ref{tab:S8b}; grouped bars. \\
+Fig.~7C & Net-share ring chart & Table~\ref{tab:S8a} net share (50.6\%, 46.7\%, 8.9\%, $-6.1\%$). \\
+Fig.~7D & Annual subsystem increments & Table~\ref{tab:S8c}; increment bars by subsystem. \\
+Fig.~7E & Land-removed counterfactual & $T_{-L}$ series; 2024 value 0.7115. \\
+Fig.~7F & Sub-period contribution matrix & Table~\ref{tab:S8b} as heatmap. \\
+Fig.~8A & Mean obstacle degree & Table~\ref{tab:S7d}; ranked bars. \\
+Fig.~8B & Obstacle by indicator and year & Tables~\ref{tab:S7a}--\ref{tab:S7c}; heatmap. \\
+Fig.~8C & Subsystem obstacle share & Table~\ref{tab:S7e}. \\
+Fig.~8D & Four leading indicators & Trajectories of $E_4,L_2,F_2,F_3$ in Tables~\ref{tab:S7a}--\ref{tab:S7c}. \\
+Fig.~8E & Weight vs mean obstacle & Scatter of Table~\ref{tab:S4a} weights against Table~\ref{tab:S7d}. \\
+Fig.~8F & Endpoint obstacle leaders & 2013 vs 2024 obstacle degrees of the six leading indicators of 2013. \\
+Fig.~9A & Raw vs detrended CV & Table~\ref{tab:S9a}. \\
+Fig.~9B & Trend $R^2$ & Table~\ref{tab:S9a}. \\
+Fig.~9C & Leave-one-out 2024 & Table~\ref{tab:S9b}. \\
+Fig.~9D & $E_4$ sensitivity & Table~\ref{tab:S9d} sweep. \\
+Fig.~9E & Composite variance share & Table~\ref{tab:S9c}. \\
+Fig.~9F & Annual growth-rate tails & Per-subsystem pct changes, Table~\ref{tab:S8c}. \\
+\bottomrule
+\end{tabular}\end{table}
+
+\section{S11 Step-by-step computation protocol}
+
+Table~\ref{tab:S11a} lists the complete chain from the raw yearbook series to every
+numeric table and figure of the paper. Each step is deterministic, and steps 2--10 are
+worked numerically with full arithmetic in Sections S2--S9.
+
+\begin{table}[htbp]\centering\small\caption{The eleven-step computation protocol from the raw series to the reported statistics.}\label{tab:S11a}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.0in}>{\raggedright\arraybackslash}p{1.55in}@{}}
+\toprule
+Step & Operation & Output \\
+\midrule
+1 & Enter the 17 indicators for 2013--2024 (four-decimal raw series); impute $E_4$ for 2016 by linear interpolation and for 2024 by carry-forward; round $F_3$ to integer $10^4$ t & Tables~\ref{tab:S1b}--\ref{tab:S1d} \\
+2 & Calibrate $a$--$e$ for each indicator: $c$ = 12-year mean; $a$, $e$ = 0.92/1.08 of min/max by direction; $b$, $d$ = midpoints & Table~\ref{tab:S2a} \\
+3 & Quantify each observation with the piecewise linear SMI-P membership function & Tables~\ref{tab:S3a}--\ref{tab:S3c} \\
+4 & Within each subsystem compute $p_{ij}$, $e_j$, $d_j=\nobreak 1-e_j$ and $\omega_j=d_j/\sum_k d_k$ & Table~\ref{tab:S4a} \\
+5 & Weight and sum: $I_s=\sum_{j\in s}\omega_jH_{ij}$; composite $T=\frac14\sum_s I_s$ & Table~\ref{tab:S5a} \\
+6 & Coupling $C=4(\prod_s I_s)^{1/4}/\sum_s I_s$; coordination $D=\sqrt{CT}$ & Table~\ref{tab:S6a} \\
+7 & Obstacle degree $M_{ij}=\omega_j(1-H_{ij})/\sum_j\omega_j(1-H_{ij})$; subsystem shares $S_{ig}$ & Tables~\ref{tab:S7a}--\ref{tab:S7e} \\
+8 & Endpoint, sub-period and annual decomposition of $\Delta T$; growth rates $G$, $g$, $g_t$ & Tables~\ref{tab:S8a}--\ref{tab:S8d} \\
+9 & Dispersion: raw CV, ordinary-least-squares trend and $R^2$, detrended CV & Table~\ref{tab:S9a} \\
+10 & Leave-one-out, variance shares, $E_4$ sensitivity sweep & Tables~\ref{tab:S9b}--\ref{tab:S9d} \\
+11 & Round only at printing, to four decimal places; no intermediate rounding & all tables \\
+\bottomrule
+\end{tabular}\end{table}
+
+\section{S12 Index of derived quantities}
+
+Table~\ref{tab:S12a} maps each derived quantity reported in the main text to its
+definition, its worked numerical example and the table in which its complete values are
+listed.
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Index of derived quantities: definition, worked example and complete values.}\label{tab:S12a}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{1.40in}>{\raggedright\arraybackslash}p{1.95in}>{\raggedright\arraybackslash}p{1.45in}@{}}
+\toprule
+Quantity & Definition & Worked example & Complete values \\
+\midrule
+SMI-P thresholds $a$--$e$ & Section S2.1, Table~\ref{tab:S2b} & Section S2.2 & Table~\ref{tab:S2a} \\
+Quantified values $H_{ij}$ & Section S3.1 & Section S3.2 & Tables~\ref{tab:S3a}--\ref{tab:S3c} \\
+Summary statistics of $H$ & Section S3.4 & Section S3.4 & Table~\ref{tab:S3d} \\
+Entropy $e_j$, deviation $d_j$, weight $\omega_j$ & Section S4.1 & Sections S4.2, S4.3 & Table~\ref{tab:S4a} \\
+Subsystem indices $I_w,I_e,I_f,I_l$ & Section S5 & Sections S5.1, S5.2 & Table~\ref{tab:S5a} \\
+Composite index $T$ & Section S5 & Sections S5.1, S5.2 & Table~\ref{tab:S5a} \\
+Coupling degree $C$ & Section S6 & Sections S6.1, S6.2 & Table~\ref{tab:S6a} \\
+Coordination degree $D$ & Section S6 & Sections S6.1, S6.2 & Table~\ref{tab:S6a} \\
+Obstacle degree $M_{ij}$ & Section S7 & Sections S7.1, S7.2 & Tables~\ref{tab:S7a}--\ref{tab:S7c} \\
+Yearly denominator $\sum_j\omega_j(1-H_{ij})$ & Section S7.2 & Section S7.2 & Table~\ref{tab:S7f} \\
+Mean obstacle degree $\bar M_j$ & Section S7.1 & Section S7.1 & Table~\ref{tab:S7d} \\
+Subsystem obstacle share $S_{ig}$ & Section S7 & Section S7.1 & Table~\ref{tab:S7e} \\
+Endpoint contributions and shares & Section S8 & Section S8 & Table~\ref{tab:S8a} \\
+Sub-period contributions & Section S8 & Section S8 & Table~\ref{tab:S8b} \\
+Annual increments $\Delta I_{s,t}$, $\Delta T_t$ & Section S8 & Section S8 & Table~\ref{tab:S8c} \\
+Growth rates $G_s$, $g_s$, $g_{s,t}$ & Section S8.1 & Section S8.1 & Table~\ref{tab:S8d} \\
+Raw and detrended CV & Section S9.1 & Section S9.2 & Table~\ref{tab:S9a} \\
+Trend $R^2$ & Section S9.1 & Section S9.2 & Table~\ref{tab:S9a} \\
+Leave-one-out $T^{(-s)}$ & Section S9.3 & Section S9.3 & Table~\ref{tab:S9b} \\
+Variance share $V_s$ & Section S9.4 & Section S9.4 & Table~\ref{tab:S9c} \\
+$E_4$ sensitivity & Section S9.5 & Section S9.5 & Table~\ref{tab:S9d} \\
+\bottomrule
+\end{tabular}\end{table}
+
+\FloatBarrier
+\end{document}

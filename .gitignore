@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.gz
+
+# Manuscript sources and figure image files are kept out of the repository.
+manuscript/
+figures/
